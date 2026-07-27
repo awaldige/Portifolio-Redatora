@@ -2,7 +2,19 @@
 
 Um web app moderno, performático e totalmente gerenciável desenvolvido para o portfólio de uma profissional de Redação e Copywriting. O projeto conta com um painel administrativo integrado (headless CMS) para dar total autonomia na gestão de textos, cases de sucesso e mídias.
 
-> ⏳ **Status do Projeto:** Em desenvolvimento / Aguardando aprovação final do cliente.
+> 🌐 **Demonstração Online:** [https://portifolio-copywrite-nu.vercel.app](https://portifolio-copywrite-nu.vercel.app)
+> 
+> ⏳ **Status do Projeto:** Projeto de Portfólio / Aguardando dados finais do cliente.
+
+---
+
+## 📸 Imagens do Projeto
+
+> *Substitua os caminhos abaixo pelas imagens/prints da tela do seu projeto salvos na pasta `public/`.*
+
+| Tela Principal | Painel CMS (Sanity) |
+| :---: | :---: |
+| ![Home Page](./public/preview-home.png) | ![Sanity Studio](./public/preview-studio.png) |
 
 ---
 
@@ -14,6 +26,7 @@ O ecossistema do projeto foi escolhido focando em alta performance (SEO), experi
 *   **Sanity CMS:** Plataforma de conteúdo headless que permite ao cliente gerenciar cases de forma totalmente visual e dinâmica.
 *   **Tailwind CSS:** Framework utilitário para estilização fluida, responsiva e moderna.
 *   **TypeScript:** Garantia de código robusto, tipado e escalável.
+*   **Vercel:** Deploy e hospedagem de alta disponibilidade e baixa latência.
 
 ---
 
@@ -46,7 +59,6 @@ Rode o servidor de desenvolvimento:
 
 Bash
 npm run dev
-Acesse http://localhost:3000 para visualizar a aplicação ou http://localhost:3000/studio para o painel do Sanity.
+Acesse http://localhost:3000 para visualizar a aplicação localmente ou http://localhost:3000/studio para o painel do Sanity.
 
-
-
+Desenvolvido com excelência por AW Technology ⚡
