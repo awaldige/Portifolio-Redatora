@@ -47,7 +47,7 @@ Visualização dos conteúdos e cases apresentados de forma dinâmica no portfó
 
 Gerenciamento dos conteúdos do portfólio através do Sanity Studio.
 
-<img width="1357" height="637" alt="Painel administrativo Sanity Studio" src="https://github.com/user-attachments/assets/614c74a6-1aca-425e-9c0b-4b0d8bbcab89" />
+<img width="1366" height="627" alt="image" src="https://github.com/user-attachments/assets/d591632b-49b6-4c71-af70-e2333a804cec" />
 
 ## ✨ Sobre o Projeto
 
