@@ -42,13 +42,17 @@ Visualização dos conteúdos e cases apresentados de forma dinâmica no portfó
 <img width="1346" height="645" alt="Cases e conteúdos do portfólio" src="https://github.com/user-attachments/assets/d924050a-09fc-4cbe-aac1-5cb373c7f783" />
 
 ---
+### 🛠️ Painel Administrativo — Sanity Studio
 
-### 🛠️ Painel Administrativo
+🚀 **Acesse o painel administrativo:**
 
-Gerenciamento dos conteúdos do portfólio através do Sanity Studio.
+👉 https://portfolio-copywriter-br.vercel.app/studio
 
-<img width="1366" height="627" alt="image" src="https://github.com/user-attachments/assets/d591632b-49b6-4c71-af70-e2333a804cec" />
+O **Sanity Studio** funciona como painel administrativo do portfólio, permitindo gerenciar e editar conteúdos de forma dinâmica, incluindo textos, projetos, cases e mídias.
 
+<img width="1366" height="627" alt="Painel administrativo do Sanity Studio" src="https://github.com/user-attachments/assets/d591632b-49b6-4c71-af70-e2333a804cec" />
+
+---
 ## ✨ Sobre o Projeto
 
 O projeto foi desenvolvido para criar uma presença digital profissional para uma especialista em **Redação e Copywriting**, apresentando seus trabalhos e experiências de forma moderna, organizada e visualmente atrativa.
