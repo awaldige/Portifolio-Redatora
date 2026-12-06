@@ -22,7 +22,8 @@ Desenvolvido por **AW TECHNOLOGY**, o projeto demonstra a aplicação de tecnolo
 
 Apresentação do portfólio, serviços e principais informações profissionais.
 
-<img width="1342" height="644" alt="Página inicial do portfólio" src="https://github.com/user-attachments/assets/08944dc0-03ae-485a-9ba2-9d7ed783a964" />
+<img width="1358" height="759" alt="image" src="https://github.com/user-attachments/assets/366f5c70-da5c-41a2-aecb-4d85295b35d0" />
+
 
 ### ✍️ Trabalhos e Projetos
 
