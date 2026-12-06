@@ -32,12 +32,12 @@ export default function AdminLoginPage() {
 
     const role = data.user.app_metadata?.role
 
-    if (role !== 'admin') {
-      await supabase.auth.signOut()
-      setErrorMessage('Esta conta não possui permissão de administrador.')
-      setLoading(false)
-      return
-    }
+if (role !== 'admin' && role !== 'viewer') {
+  await supabase.auth.signOut()
+  setErrorMessage('Esta conta não possui permissão de acesso.')
+  setLoading(false)
+  return
+}
 
     await supabase.auth.refreshSession()
 
