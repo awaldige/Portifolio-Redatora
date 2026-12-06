@@ -2,26 +2,37 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
-import { isAdmin } from '@/lib/supabase/admin'
+import { getAdminRole } from '@/lib/supabase/admin'
 
 export default async function AdminDashboardPage() {
-  const admin = await isAdmin()
+  const role = await getAdminRole()
 
-  if (!admin) {
+  if (!role) {
     redirect('/admin')
   }
 
+  const admin = role === 'admin'
   const supabase = await createSupabaseServerClient()
 
-  const { data: projects, error } = await supabase
+  const projectsQuery = supabase
     .from('projects')
     .select('id, title, slug, description, published, created_at')
-    .order('created_at', { ascending: false })
+
+  const { data: projects, error } = await (
+    admin
+      ? projectsQuery
+      : projectsQuery.eq('published', true)
+  ).order('created_at', { ascending: false })
 
   const totalProjects = projects?.length ?? 0
-  const publishedProjects =
-    projects?.filter((project) => project.published).length ?? 0
-  const draftProjects = totalProjects - publishedProjects
+
+  const publishedProjects = admin
+    ? projects?.filter((project) => project.published).length ?? 0
+    : totalProjects
+
+  const draftProjects = admin
+    ? totalProjects - publishedProjects
+    : 0
 
   return (
     <main className="min-h-screen bg-[#f5f3ee]">
@@ -43,7 +54,7 @@ export default async function AdminDashboardPage() {
           </div>
 
           <span className="rounded-full bg-[#edf3ee] px-4 py-2 text-xs font-semibold text-[#38634d]">
-            Administrador
+            {admin ? 'Administrador' : 'Visualizador'}
           </span>
         </div>
       </header>
@@ -59,7 +70,9 @@ export default async function AdminDashboardPage() {
           </h1>
 
           <p className="mt-3 text-sm leading-6 text-[#68756c]">
-            Gerencie os projetos e conteúdos do ambiente demonstrativo.
+            {admin
+              ? 'Gerencie os projetos e conteúdos do ambiente demonstrativo.'
+              : 'Visualize os projetos publicados no portfólio. Esta conta possui acesso somente para leitura.'}
           </p>
         </div>
 
@@ -75,44 +88,57 @@ export default async function AdminDashboardPage() {
           <>
             <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <div className="rounded-2xl border border-[#e7e2d8] bg-white p-6 shadow-sm">
-                <p className="text-sm text-[#879087]">Total de projetos</p>
+                <p className="text-sm text-[#879087]">
+                  {admin ? 'Total de projetos' : 'Projetos disponíveis'}
+                </p>
+
                 <p className="mt-3 text-3xl font-semibold text-[#244b3c]">
                   {totalProjects}
                 </p>
+
                 <p className="mt-2 text-xs text-[#92988f]">
-                  Projetos cadastrados
+                  {admin ? 'Projetos cadastrados' : 'Projetos publicados'}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-[#e7e2d8] bg-white p-6 shadow-sm">
                 <p className="text-sm text-[#879087]">Publicados</p>
+
                 <p className="mt-3 text-3xl font-semibold text-[#38634d]">
                   {publishedProjects}
                 </p>
+
                 <p className="mt-2 text-xs text-[#92988f]">
                   Visíveis no portfólio
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#e7e2d8] bg-white p-6 shadow-sm">
-                <p className="text-sm text-[#879087]">Não publicados</p>
-                <p className="mt-3 text-3xl font-semibold text-[#9a8255]">
-                  {draftProjects}
-                </p>
-                <p className="mt-2 text-xs text-[#92988f]">
-                  Projetos ocultos
-                </p>
-              </div>
+              {admin && (
+                <div className="rounded-2xl border border-[#e7e2d8] bg-white p-6 shadow-sm">
+                  <p className="text-sm text-[#879087]">Não publicados</p>
+
+                  <p className="mt-3 text-3xl font-semibold text-[#9a8255]">
+                    {draftProjects}
+                  </p>
+
+                  <p className="mt-2 text-xs text-[#92988f]">
+                    Projetos ocultos
+                  </p>
+                </div>
+              )}
             </section>
 
             <section className="mt-9 overflow-hidden rounded-2xl border border-[#e7e2d8] bg-white shadow-sm">
               <div className="flex flex-col gap-2 border-b border-[#eeeae2] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="text-lg font-semibold text-[#244b3c]">
-                    Projetos cadastrados
+                    {admin ? 'Projetos cadastrados' : 'Projetos publicados'}
                   </h2>
+
                   <p className="mt-1 text-sm text-[#879087]">
-                    Consulte e edite os conteúdos registrados no sistema.
+                    {admin
+                      ? 'Consulte e edite os conteúdos registrados no sistema.'
+                      : 'Consulte os projetos publicados no portfólio. Esta conta não permite alterações.'}
                   </p>
                 </div>
 
@@ -127,10 +153,13 @@ export default async function AdminDashboardPage() {
                     <thead className="bg-[#faf9f6] text-xs uppercase tracking-wide text-[#879087]">
                       <tr>
                         <th className="px-6 py-4 font-semibold">Projeto</th>
+
                         <th className="px-6 py-4 font-semibold">
                           Identificador
                         </th>
+
                         <th className="px-6 py-4 font-semibold">Status</th>
+
                         <th className="px-6 py-4 text-right font-semibold">
                           Ações
                         </th>
@@ -147,6 +176,7 @@ export default async function AdminDashboardPage() {
                             <p className="font-medium text-[#34483b]">
                               {project.title}
                             </p>
+
                             <p className="mt-1 max-w-sm truncate text-xs text-[#92988f]">
                               {project.description}
                             </p>
@@ -157,15 +187,9 @@ export default async function AdminDashboardPage() {
                           </td>
 
                           <td className="px-6 py-4">
-                            {project.published ? (
-                              <span className="rounded-full bg-[#edf3ee] px-3 py-1 text-xs font-medium text-[#38634d]">
-                                Publicado
-                              </span>
-                            ) : (
-                              <span className="rounded-full bg-[#f5f0e5] px-3 py-1 text-xs font-medium text-[#927443]">
-                                Oculto
-                              </span>
-                            )}
+                            <span className="rounded-full bg-[#edf3ee] px-3 py-1 text-xs font-medium text-[#38634d]">
+                              Publicado
+                            </span>
                           </td>
 
                           <td className="px-6 py-4 text-right">
@@ -173,7 +197,7 @@ export default async function AdminDashboardPage() {
                               href={`/admin/projetos/${project.id}`}
                               className="inline-flex items-center rounded-lg bg-[#244b3c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#38634d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244b3c]"
                             >
-                              Editar
+                              {admin ? 'Editar' : 'Visualizar'}
                             </Link>
                           </td>
                         </tr>
@@ -183,7 +207,7 @@ export default async function AdminDashboardPage() {
                 </div>
               ) : (
                 <p className="px-6 py-10 text-center text-sm text-[#879087]">
-                  Nenhum projeto encontrado.
+                  Nenhum projeto publicado encontrado.
                 </p>
               )}
             </section>
