@@ -17,3 +17,8 @@ node_modules/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Backup local do Sanity
+backup-sanity.tar.gz
+
+# Arquivos extraídos do backup Sanity
+backup-sanity-extraido/
